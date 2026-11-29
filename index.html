@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Delight's Ghanaian Cuisine | A Taste You Can Trust · Houston, TX</title>
+<meta name="description" content="Delight's Ghanaian Cuisine, 14524 Piping Rock Ln, Houston TX 77077. Jollof, waakye, fufu, banku and tilapia, okra and egusi stew, kenkey. Dine-in, order online, and wedding/party catering. Call (281) 995-1958.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Expanded:wght@500;600;700;800&family=Satisfy&family=Inclusive+Sans:wght@400;500&display=swap">
+<style>
+/* Delight's (Nov 29 2026). Reference: template-library "Qitchen" bento (big photo + stacked tiles), in Delight's navy/yellow. Signature: reviews live on the dish photos; catering tray calculator. See brief.md + ../SIMILARITY.md */
+:root { --navy: #1d2559; --navy2: #2b3578; --yel: #f3c536; --cream: #fbf7ee; --ink: #191d33; --mute: #5c6178; --purple: #5b3a8c;
+  --h: "Encode Sans Semi Expanded", system-ui, sans-serif; --s: "Satisfy", cursive; --b: "Inclusive Sans", system-ui, sans-serif;
+  --cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 12h24M12 0v24' stroke='%231d2559' stroke-opacity='.05' stroke-width='6'/%3E%3C/svg%3E"); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream) var(--cloth); color: var(--ink); font: 400 17px/1.65 var(--b); overflow-x: clip; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--h); margin: 0; letter-spacing: -.01em; }
+.sc { font-family: var(--s); color: var(--yel); }
+.pad { padding: 14px; }
+
+/* bento hero: one big photo + three tiles */
+.bento { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: auto; gap: 14px; height: min(calc(100vh - 28px), 820px); min-height: 620px; }
+.big { position: relative; border-radius: 22px; overflow: hidden; min-height: 560px; }
+.big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(16,20,52,.9) 0%, rgba(16,20,52,.25) 50%, rgba(16,20,52,.35) 100%); }
+.big .brand { position: absolute; top: 20px; left: 20px; z-index: 2; display: flex; align-items: center; gap: 12px; }
+.big .brand img { position: static; width: 64px; height: 64px; border-radius: 50%; }
+.big .corner { position: absolute; top: 24px; right: 22px; z-index: 2; display: flex; gap: 8px; }
+.big .corner a { background: rgba(251,247,238,.95); color: var(--navy); text-decoration: none; font: 700 13.5px/1 var(--h); padding: 11px 14px; border-radius: 8px; }
+.big .txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px; z-index: 2; color: #fff; }
+.big .sc { font-size: 34px; display: block; }
+.big h1 { font-size: clamp(42px, 5.4vw, 82px); line-height: .98; font-weight: 800; margin: 6px 0 14px; max-width: 12ch; }
+.big .open { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); padding: 8px 14px; border-radius: 8px; }
+.big .open i { width: 9px; height: 9px; border-radius: 50%; background: #9aa; }
+.big .open.on i { background: #5bd17a; }
+.tiles { display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 14px; }
+.tile { position: relative; border-radius: 22px; overflow: hidden; text-decoration: none; color: #fff; display: flex; align-items: flex-end; padding: 22px; min-height: 170px; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.tile:hover img { transform: scale(1.05); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,20,52,.85), rgba(16,20,52,.1)); }
+.tile b { position: relative; z-index: 1; font-family: var(--h); font-size: 28px; line-height: 1; }
+.tile b small { display: block; font-family: var(--b); font-weight: 400; font-size: 14.5px; margin-top: 6px; color: #e6e8f2; }
+.tile .arr { position: absolute; right: 20px; bottom: 22px; z-index: 1; width: 42px; height: 42px; border-radius: 50%; background: var(--yel); color: var(--navy); display: grid; place-items: center; font-weight: 800; }
+
+/* dishes: photo menu, reviews printed on the photos */
+.menu { padding: 90px 0; }
+.wrap { width: min(1160px, 100% - 28px); margin-inline: auto; }
+.mh { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+.mh h2 { font-size: clamp(34px, 4.4vw, 56px); color: var(--navy); font-weight: 800; }
+.mh p { max-width: 420px; margin: 0; color: var(--mute); }
+.dishes { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 210px; gap: 14px; }
+.d { position: relative; border-radius: 18px; overflow: hidden; background: var(--navy); }
+.d img { width: 100%; height: 100%; object-fit: cover; }
+.d .lab { position: absolute; left: 12px; top: 12px; background: var(--yel); color: var(--navy); font: 800 14px/1 var(--h); padding: 8px 11px; border-radius: 6px; }
+.d blockquote { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(16,20,52,.92)); color: #fff; font-size: 15px; line-height: 1.45; }
+.d blockquote cite { display: block; font-style: normal; font-size: 12.5px; color: var(--yel); margin-top: 4px; }
+.d.w4 { grid-column: span 4; grid-row: span 2; } .d.w2 { grid-column: span 2; } .d.w3 { grid-column: span 3; } .d.t2 { grid-row: span 2; }
+.also { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.also span { border: 1.5px solid var(--navy); color: var(--navy); border-radius: 8px; padding: 8px 12px; font-weight: 500; font-size: 15px; background: #fff; }
+.also b { font-family: var(--h); margin-right: 6px; }
+.orderbar { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 15px/1 var(--h); padding: 16px 22px; border-radius: 10px; border: 0; cursor: pointer; }
+.btn-n { background: var(--navy); color: #fff; } .btn-y { background: var(--yel); color: var(--navy); } .btn-o { border: 2px solid var(--navy); color: var(--navy); background: transparent; }
+
+/* catering calculator */
+.cater { background: var(--navy); color: #fff; padding: 90px 0; position: relative; overflow: hidden;
+  background-image: radial-gradient(circle at 15% 85%, rgba(243,197,54,.18), transparent 35%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 70a40 40 0 0 1 80 0z' fill='none' stroke='%23f3c536' stroke-opacity='.07' stroke-width='2'/%3E%3Cpath d='M14 70h92M60 26v-6' stroke='%23f3c536' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E"); }
+.cater .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.cater h2 { font-size: clamp(34px, 4.2vw, 54px); font-weight: 800; }
+.cater .sc { font-size: 34px; }
+.cater p { color: #d6d9ea; }
+.cater .pics { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 22px; }
+.cater .pics img { border-radius: 14px; height: 200px; width: 100%; object-fit: cover; }
+.calc { background: var(--cream); color: var(--ink); border-radius: 22px; padding: 28px; }
+.calc h3 { font-size: 22px; color: var(--navy); margin-bottom: 16px; }
+.calc label { display: block; font-weight: 500; font-size: 14px; color: var(--mute); margin: 14px 0 6px; }
+.calc input[type=range] { width: 100%; accent-color: var(--navy); }
+.calc .gv { font-family: var(--h); font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; }
+.calc .tr { margin-top: 6px; font-size: 15px; color: var(--mute); }
+.chk { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk label { margin: 0; display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid #dcdbe6; border-radius: 8px; padding: 8px 11px; color: var(--ink); background: #fff; cursor: pointer; font-size: 14.5px; }
+.chk label:has(input:checked) { border-color: var(--navy); background: #e8eaf6; }
+.chk input { accent-color: var(--navy); }
+.calc input[type=date], .calc input[type=text] { width: 100%; font: 400 16px/1.4 var(--b); border: 1.5px solid #dcdbe6; border-radius: 10px; padding: 11px 12px; background: #fff; }
+.calc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc .btn { width: 100%; justify-content: center; margin-top: 20px; }
+.calc small { display: block; text-align: center; color: var(--mute); margin-top: 10px; font-size: 13px; }
+
+/* visit */
+.visit { padding: 90px 0; background: linear-gradient(90deg, rgba(91,58,140,.08) 0 33%, transparent 33%), repeating-linear-gradient(0deg, transparent 0 22px, rgba(25,29,51,.04) 22px 24px), var(--cream); }
+.visit .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+.visit .ph { border-radius: 22px; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.vbox h2 { font-size: clamp(32px, 3.8vw, 48px); color: var(--navy); font-weight: 800; }
+.vbox .addr { font-size: 20px; margin: 10px 0 18px; }
+.hrs { display: grid; grid-template-columns: 1fr auto; border-top: 2px solid var(--navy); }
+.hrs div { padding: 9px 0; border-bottom: 1px solid #e3e1ea; font-size: 15.5px; }
+.hrs .cl { color: #b23a3a; }
+.hrs .td { font-weight: 700; color: var(--navy); }
+.vbox .note { font-size: 13.5px; color: var(--mute); margin: 12px 0 20px; }
+.foot { background: var(--navy); color: #c9cde3; text-align: center; padding: 30px 16px; font-size: 14px; }
+.foot .sc { font-size: 30px; display: block; }
+.mtop { display: none; }
+
+@media (max-width: 960px) {
+  .bento { grid-template-columns: 1fr; max-height: none; min-height: 0; }
+  .big { min-height: 520px; }
+  .tiles { grid-template-rows: none; grid-template-columns: 1fr; }
+  .tile { min-height: 130px; }
+  .dishes { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
+  .d.w4 { grid-column: span 2; grid-row: span 2; } .d.w2, .d.w3 { grid-column: span 1; } .d.t2 { grid-row: span 1; }
+  .d:not(.w4) blockquote { display: none; }
+  .bento { height: auto; min-height: 0; }
+  .cater .wrap, .visit .wrap { grid-template-columns: 1fr; }
+  .menu, .cater, .visit { padding: 60px 0; }
+}
+@media (max-width: 760px) {
+  .mtop { display: flex; position: sticky; top: 0; z-index: 30; background: var(--navy); color: #fff; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 10px; }
+  .mtop b { font-family: var(--h); font-size: 17px; }
+  .mtop .r { display: flex; gap: 8px; }
+  .mtop a, .mtop button { background: var(--yel); color: var(--navy); border: 0; border-radius: 8px; padding: 10px 12px; font: 700 13.5px/1 var(--h); text-decoration: none; cursor: pointer; }
+  .mtop button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); font-size: 18px; padding: 6px 11px; }
+  .drawer { display: none; position: fixed; inset: 56px 0 auto 0; z-index: 29; background: var(--navy); padding: 6px 18px 18px; }
+  .drawer.on { display: block; }
+  .drawer a { display: block; color: #fff; text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); font: 600 17px/1 var(--h); }
+  .big .corner { display: none; }
+  .big .txt { padding: 24px; }
+  .calc .two { grid-template-columns: 1fr; }
+}
+@media (min-width: 761px) { .drawer { display: none !important; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="mtop"><b>Delight's</b><div class="r"><a href="tel:+12819951958">Call</a><button id="bg" aria-label="Open menu">&#9776;</button></div></div>
+<nav class="drawer" id="dr"><a href="#dishes">Our food</a><a href="#cater">Catering</a><a href="#visit">Hours &amp; directions</a><a href="https://order.spoton.com/so-delights-delight-kitchen-3629/houston-tx/6532c4ce2cb4e2003dd65e05" target="_blank" rel="noopener">Order online</a></nav>
+
+<header class="pad"><div class="bento">
+  <div class="big">
+    <img src="img/spread.webp" alt="A spread of jollof, fried rice, plantain and stews at Delight's">
+    <div class="brand"><img src="img/logo.webp" alt="Delight's logo"></div>
+    <nav class="corner"><a href="#dishes">Food</a><a href="#cater">Catering</a><a href="#visit">Visit</a><a href="tel:+12819951958">(281) 995-1958</a></nav>
+    <div class="txt"><span class="sc">a taste you can trust</span><h1>Ghanaian food in Houston</h1><span class="open" id="open"><i></i><span>14524 Piping Rock Ln</span></span></div>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#dishes"><img src="img/grill.webp" alt="Grilled fish with onions and pepper sauce"><b>Our food<small>Jollof, waakye, fufu, banku &amp; tilapia</small></b><span class="arr">&darr;</span></a>
+    <a class="tile" href="#cater"><img src="img/trays.webp" alt="Catering trays of jollof"><b>Catering<small>Weddings and parties</small></b><span class="arr">&darr;</span></a>
+    <a class="tile" href="https://order.spoton.com/so-delights-delight-kitchen-3629/houston-tx/6532c4ce2cb4e2003dd65e05" target="_blank" rel="noopener"><img src="img/dining.webp" alt="Delight's dining room"><b>Order online<small>Pickup or delivery</small></b><span class="arr">&rarr;</span></a>
+  </div>
+</div></header>
+
+<section class="menu" id="dishes"><div class="wrap">
+  <div class="mh"><div><span class="sc" style="font-size:30px;color:var(--purple)">from our kitchen</span><h2>What people come back for</h2></div><p>Real Ghanaian home cooking, freshly made. Here's what our guests talk about most, in their own words.</p></div>
+  <div class="dishes">
+    <figure class="d w4" style="margin:0"><img src="img/table.webp" alt="Two plates with jollof, waakye and grilled fish"><span class="lab">Jollof &amp; waakye</span><blockquote>"I have been wanting to try this food for years and I was not disappointed. The food was full of flavor and fresh."<cite>Ryan Powell, Google review</cite></blockquote></figure>
+    <figure class="d w2 t2" style="margin:0"><img src="img/soups.webp" alt="Bowls of okra and egusi stew"><span class="lab">Okra &amp; egusi stew</span><blockquote>"So yummy!! We had the okra stew and the Egusi stew. Very cozy and delicious."<cite>Skyllar Duncan</cite></blockquote></figure>
+    <figure class="d w3" style="margin:0"><img src="img/soup.webp" alt="Light soup with goat, egg and fufu"><span class="lab">Light soup</span></figure>
+    <figure class="d w3" style="margin:0"><img src="img/skewers.webp" alt="Beef and chicken skewers on a Delight's plate"><span class="lab">Khebab skewers</span></figure>
+    <figure class="d w2" style="margin:0"><img src="img/grill.webp" alt="Grilled fish with onions and pepper sauce"><span class="lab">Grilled fish</span></figure>
+    <figure class="d w2" style="margin:0"><img src="img/yam.webp" alt="Fried yam with pepper sauce"><span class="lab">Fried yam</span></figure>
+    <figure class="d w2" style="margin:0"><img src="img/stew.webp" alt="Stew with fried plantain and gari"><span class="lab">Stew &amp; plantain</span></figure>
+  </div>
+  <div class="also"><b>Also on our menu:</b><span title="&quot;Kenkey was lit&quot; - Akeem A, Google review">Kenkey ★ "lit", says Akeem</span><span>Banku</span><span>Goat stew</span><span>Fried plantain</span><span>Fried rice</span></div>
+  <div class="orderbar"><a class="btn btn-n" href="https://order.spoton.com/so-delights-delight-kitchen-3629/houston-tx/6532c4ce2cb4e2003dd65e05" target="_blank" rel="noopener">Order online</a><a class="btn btn-o" href="tel:+12819951958">Call to ask what's on today</a></div>
+</div></section>
+
+<section class="cater" id="cater"><div class="wrap">
+  <div><span class="sc">wedding &amp; party catering</span><h2>Feed the whole party</h2><p>Jollof by the tray, stews, meats and sides for weddings and parties. Tell us your numbers and we'll get back to you with a plan.</p>
+    <div class="pics"><img src="img/trays.webp" alt="Catering trays at an event"><img src="img/event.webp" alt="Guests at an event"></div></div>
+  <div class="calc">
+    <h3>Plan your order</h3>
+    <label for="g">How many guests?</label><div class="gv" id="gv">50</div><input type="range" id="g" min="10" max="400" step="10" value="50"><div class="tr" id="tr"></div>
+    <label>What would you like?</label>
+    <div class="chk" id="ch"><label><input type="checkbox" value="Jollof rice" checked>Jollof rice</label><label><input type="checkbox" value="Waakye">Waakye</label><label><input type="checkbox" value="Fried rice">Fried rice</label><label><input type="checkbox" value="Goat stew">Goat stew</label><label><input type="checkbox" value="Chicken">Chicken</label><label><input type="checkbox" value="Fried plantain" checked>Fried plantain</label><label><input type="checkbox" value="Khebab">Khebab</label></div>
+    <div class="two"><div><label for="dt">Event date</label><input type="date" id="dt"></div><div><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name"></div></div>
+    <button class="btn btn-y" id="send">Send catering request</button>
+    <small>Opens a text to (281) 995-1958 with your details. We'll confirm quantities and price.</small>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <img class="ph" src="img/dining.webp" alt="Inside Delight's Ghanaian Cuisine">
+  <div class="vbox"><h2>Come and eat with us</h2><p class="addr">14524 Piping Rock Ln<br>Houston, TX 77077</p>
+    <div class="hrs" id="hrs">
+      <div data-d="0">Sunday</div><div data-d="0">1 to 7:30pm</div>
+      <div data-d="1">Monday</div><div data-d="1">1 to 6pm</div>
+      <div data-d="2">Tuesday</div><div data-d="2" class="cl">Closed</div>
+      <div data-d="3">Wednesday</div><div data-d="3">12 to 8pm</div>
+      <div data-d="4">Thursday</div><div data-d="4">12 to 9pm</div>
+      <div data-d="5">Friday</div><div data-d="5">11:30am to 9pm</div>
+      <div data-d="6">Saturday</div><div data-d="6">11:30am to 9pm</div>
+    </div>
+    <p class="note">Hours from our Google listing. Call ahead on holidays.</p>
+    <div class="orderbar" style="margin-top:0"><a class="btn btn-n" href="https://www.google.com/maps/search/?api=1&amp;query=Delight's%20Ghanaian%20Cuisine%2C%2014524%20Piping%20Rock%20Ln%2C%20Houston%20TX" target="_blank" rel="noopener">Directions</a><a class="btn btn-o" href="https://www.instagram.com/delight_foodtx/" target="_blank" rel="noopener">@delight_foodtx</a></div>
+  </div>
+</div></section>
+<footer class="foot"><span class="sc">a taste you can trust</span>© Delight's Ghanaian Cuisine · Houston, Texas</footer>
+
+<script>
+const bg = document.getElementById('bg'), dr = document.getElementById('dr');
+bg.addEventListener('click', () => { const on = dr.classList.toggle('on'); bg.innerHTML = on ? '&#10005;' : '&#9776;'; });
+dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { dr.classList.remove('on'); bg.innerHTML = '&#9776;'; }));
+const g = document.getElementById('g');
+const upd = () => { const n = +g.value; document.getElementById('gv').textContent = n; document.getElementById('tr').textContent = `For ${n} guests. We'll tell you how many trays you need.`; };
+g.addEventListener('input', upd); upd();
+document.getElementById('send').addEventListener('click', () => {
+  const items = [...document.querySelectorAll('#ch input:checked')].map(i => i.value).join(', ') || 'not sure yet';
+  const dt = document.getElementById('dt').value ? new Date(document.getElementById('dt').value + 'T00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : 'not set';
+  const t = `Hi Delight's! Catering request.\nGuests: ${g.value}\nFood: ${items}\nDate: ${dt}\nName: ${document.getElementById('nm').value.trim()}`;
+  location.href = 'sms:+12819951958?&body=' + encodeURIComponent(t);
+});
+try {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+  const v = t => (p.find(x => x.type === t) || {}).value; const d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(v('weekday')); const h = +v('hour') % 24 + (+v('minute')) / 60;
+  const H = { 0: [13, 19.5], 1: [13, 18], 2: null, 3: [12, 20], 4: [12, 21], 5: [11.5, 21], 6: [11.5, 21] }[d];
+  const on = H && h >= H[0] && h < H[1]; const el = document.getElementById('open'); el.classList.toggle('on', !!on);
+  el.querySelector('span').textContent = on ? 'Open now · 14524 Piping Rock Ln' : 'Closed now · 14524 Piping Rock Ln';
+  document.querySelectorAll(`#hrs div[data-d="${d}"]`).forEach(x => x.classList.add('td'));
+} catch (e) {}
+</script>
+
+<!-- jb-credit -->
+<div class="jb-credit" style="all:revert;display:block;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfcfcf;font:500 13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;position:relative;z-index:1">Website designed by <b style="color:#fff;white-space:nowrap">Joseph Bortey</b> · <a href="tel:+233265768743" style="color:#fff;text-decoration:underline;white-space:nowrap">026 576 8743</a></div>
+<style>@media (max-width:760px){.jb-credit{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}</style>
+<img src="https://hits.sh/josephbortey2003-droid.github.io/delights-demo.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer" loading="eager">
+</body>
+</html>
